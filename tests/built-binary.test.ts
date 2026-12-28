@@ -501,7 +501,8 @@ describe("Wyze account and devices", () => {
     } finally {
       await new Promise<void>((resolve) => server.close(() => resolve()));
     }
-  }, 20_000);
+  // About 90 commands in a row: 13 to 18 seconds on a Windows CI machine, so leave room.
+  }, 60_000);
 });
 
 describe("Wyze session reuse across CLI processes", () => {
