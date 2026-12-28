@@ -81,7 +81,7 @@ export class ApiClient {
 
       const canRetry = isRetryable(response.status, method) && attempt < this.maxRetries;
       const delayMs = canRetry || response.status === 429 ? retryDelayMs(response, attempt, this.retryBaseDelayMs) : 0;
-      if (canRetry && delayMs <= 2_147_483_647) {
+      if (canRetry && delayMs <= MAX_RETRY_WAIT_MS) {
         this.onRetry?.({
           attempt,
           maxRetries: this.maxRetries,
@@ -201,6 +201,12 @@ export function isRetryable(status: number, method: RequestMethod): boolean {
   if (status >= 500 && status < 600) return IDEMPOTENT.has(method);
   return false;
 }
+
+/**
+ * The longest wait before a retry. A service can ask for an hour. Sleeping that long
+ * looks like a hang, so the command stops and reports the refusal instead.
+ */
+const MAX_RETRY_WAIT_MS = 60_000;
 
 /**
  * Retry-After wins: the server is saying when it will be ready. Otherwise back off

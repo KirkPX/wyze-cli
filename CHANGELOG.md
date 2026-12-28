@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1
+
+- A service that asks for a wait of more than a minute no longer makes the command sit silent. It stops
+  and says the service is limiting requests.
+- The README opens with real commands and follows the same order as the other CLIs.
+
 ## 0.1.0
 
 - Sign in with a Wyze developer key. Refresh the saved session automatically.
