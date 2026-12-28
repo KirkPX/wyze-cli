@@ -82,7 +82,7 @@ program
   .option("--repair", "Report the steps needed to fix a problem")
   .option("--wait <seconds>", "Seconds allowed for a manual repair")
   .option("--dry-run", "Preview repair steps")
-  .option("--yes", "Accept Home’s repair confirmation")
+  .option("--yes", "Accept a repair without asking")
   .option("--account <name>", "Named account (default: default)")
   .option("--install", "Close with an install verdict (used by `npm run setup`)")
   .action(async (opts) => {

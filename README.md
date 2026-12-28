@@ -154,10 +154,6 @@ Setup temporarily switches the Mac to the plug’s network, then rejoins the ori
 
 Use `wyze setup --bluetooth --scan` to identify WLPP1CFH plugs in pairing mode. Give your terminal Bluetooth access in macOS and sign in to Wyze. This checks for the plug and shows its hardware address. Joining the WLPP1CFH to Wi-Fi and binding it to the account are pending.
 
-### Use with home-cli
-
-[home-cli](https://github.com/KirkPX/home-cli) checks devices from several brands in one command. Run `home devices import --dry-run` to see what Home would add, then run `home devices import` to add the devices. Home joins Wyze devices to router records by hardware address, also called a MAC address. Devices without a MAC address still appear in the Wyze device list.
-
 ## Output
 
 Every command prints **human-readable** output in a terminal and **JSON** when the output
@@ -177,7 +173,7 @@ Commands that change data:
 
 - If sign-in fails, check that the four values belong to the same Wyze account. If the developer key has expired, replace it in the Wyze console and sign in again.
 - If a device is offline, check power and Wi-Fi. Reconnect or pair it in the Wyze app, then run `wyze doctor` again. `wyze doctor --repair` reports the steps you can take.
-- If Home cannot run Wyze, check `wyze doctor --install` and make sure both commands use the same command path.
+- If another program cannot run `wyze`, run `wyze doctor --install` and make sure that program uses the same command path.
 - **"running scripts is disabled on this system"** (PowerShell): the execution policy blocks npm's `.ps1` launcher. Run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
 
 ## Uninstall

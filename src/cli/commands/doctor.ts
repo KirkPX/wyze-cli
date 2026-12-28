@@ -1,4 +1,4 @@
-// Wyze reports install checks and cloud device state to Home.
+// Wyze reports install checks and cloud device state.
 
 import { createRequire } from "node:module";
 import { accessSync, constants, readFileSync, realpathSync } from "node:fs";
