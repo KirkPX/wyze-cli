@@ -1,0 +1,6 @@
+{
+  "baseUrl": "https://api.wyzecam.com",
+  "account": "default",
+  "readOnly": false,
+  "timeoutMs": 30000
+}

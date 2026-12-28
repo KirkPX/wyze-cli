@@ -1,0 +1,5 @@
+{
+  "exceptions": {
+    "AUTH-LOGIN": "Wyze reads developer credentials from environment variables or the terminal. It has no sign-in server."
+  }
+}
