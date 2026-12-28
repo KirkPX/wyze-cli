@@ -1,5 +1,8 @@
 #!/usr/bin/env node
+import { createRequire } from "node:module";
 import { Command } from "commander";
+
+const { version } = createRequire(import.meta.url)("../package.json") as { version: string };
 
 // Exit cleanly when the reader closes the pipe early (`wyze doctor | head -1`).
 // Without this, the next write raises an uncaught EPIPE, and the CLI dies with a
@@ -33,7 +36,7 @@ program.configureOutput({
 program
   .name("wyze")
   .description("Control and diagnose Wyze devices from the terminal")
-  .version("0.1.0")
+  .version(version)
   .option("--json", "emit machine-readable JSON")
   .option("--read-only", "refuse any command that would change remote data")
   .option("--verbose", "emit diagnostic details");
@@ -79,7 +82,7 @@ program
   .option("--repair", "Report the steps needed to fix a problem")
   .option("--wait <seconds>", "Seconds allowed for a manual repair")
   .option("--dry-run", "Preview repair steps")
-  .option("--yes", "Accept Home’s repair confirmation")
+  .option("--yes", "Accept a repair without asking")
   .option("--account <name>", "Named account (default: default)")
   .option("--install", "Close with an install verdict (used by `npm run setup`)")
   .action(async (opts) => {

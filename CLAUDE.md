@@ -40,4 +40,4 @@ npm run typecheck && npm test && npm run build && npm run smoke
 
 The developer sign-in and token refresh use separate Wyze endpoints. Keep requests in
 the shared HTTP transport and check each reply before you use it. Return only the
-fields each command needs. Keep `doctor --json` compatible with Home.
+fields each command needs. Keep the fields of `doctor --json` stable, because other programs read them.

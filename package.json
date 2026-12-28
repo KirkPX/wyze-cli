@@ -1,8 +1,8 @@
 {
   "name": "wyze-cli",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
-  "description": "Control and diagnose Wyze devices from the terminal",
+  "description": "Control and check Wyze plugs, lights, cameras and other devices from the terminal",
   "type": "module",
   "repository": {
     "type": "git",
