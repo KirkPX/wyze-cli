@@ -1,6 +1,6 @@
 {
   "name": "wyze-cli",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "private": true,
   "description": "Control and check Wyze plugs, lights, cameras and other devices from the terminal",
   "type": "module",

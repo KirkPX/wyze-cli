@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.3
+
+- Update the library that keeps your sign-in in the system keychain. `werift` and `ws` are updated too.
+
 ## 0.1.2
 
 - Install and update with one line, with no Git and no build. See the README.
